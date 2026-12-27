@@ -34,7 +34,7 @@ export default defineConfig([
       parser: tseslint.parser,
       parserOptions: {
           "sourceType": "module",
-          "project": "./tsconfig.eslint.json"
+          "project": "./tsconfig.json"
       },
     },
     rules: {
