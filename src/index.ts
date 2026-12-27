@@ -7,12 +7,22 @@
  */
 export default class SimpleQueue<T, R = void> {
     private readonly queue: T[] = [];
-    /** Stores elements that are finished. */
-    private stack: {
-        [index: number]:
-            | [error: Error | null, result: R, element: T]
-            | undefined;
-    } = {};
+    /** Stores elements that are finished, by the index they were started at. */
+    private readonly stack = new Map<
+        number,
+        [error: Error | null, result: R, element: T]
+    >();
+    private readonly worker: (
+        element: T,
+        callback: (error: Error | null, result: R) => void,
+    ) => void;
+    private readonly callback: (
+        error: Error | null,
+        result: R,
+        element: T,
+    ) => void;
+    private readonly done: (() => void) | undefined;
+    private readonly concurrent: number;
     private working = 0;
     private lastStarted = 0;
     private finished = 0;
@@ -26,33 +36,34 @@ export default class SimpleQueue<T, R = void> {
      * @param concurrent Number of elements to process in parallel. Defaults to 20.
      */
     constructor(
-        private readonly worker: (
+        worker: (
             element: T,
             callback: (error: Error | null, result: R) => void,
         ) => void,
-        private readonly callback: (
-            error: Error | null,
-            result: R,
-            element: T,
-        ) => void,
-        private readonly done?: () => void,
-        private readonly concurrent = 20,
-    ) {}
+        callback: (error: Error | null, result: R, element: T) => void,
+        done?: () => void,
+        concurrent = 20,
+    ) {
+        this.worker = worker;
+        this.callback = callback;
+        this.done = done;
+        this.concurrent = concurrent;
+    }
 
-    private checkStack() {
-        let entry = this.stack[this.finished];
+    private checkStack(): void {
+        let entry = this.stack.get(this.finished);
         while (entry) {
             this.callback(...entry);
-            delete this.stack[this.finished];
+            this.stack.delete(this.finished);
             this.finished += 1;
-            entry = this.stack[this.finished];
+            entry = this.stack.get(this.finished);
         }
         if (this.working === 0 && this.queue.length === 0 && this.done) {
             this.done();
         }
     }
 
-    private scan() {
+    private scan(): void {
         if (
             this.working === this.concurrent ||
             this.queue.length === 0 ||
@@ -73,7 +84,7 @@ export default class SimpleQueue<T, R = void> {
                 this.finished += 1;
                 this.checkStack();
             } else {
-                this.stack[index] = [error, result, element];
+                this.stack.set(index, [error, result, element]);
             }
 
             this.scan();
@@ -93,7 +104,8 @@ export default class SimpleQueue<T, R = void> {
      */
     abort(): void {
         this.queue.length = 0;
-        this.paused = true; // `cb` won't be called any more
+        // `cb` won't be called any more
+        this.paused = true;
     }
 
     /**

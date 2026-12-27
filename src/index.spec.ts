@@ -45,11 +45,9 @@ describe("SimpleQueue", () => {
             () => {
                 expect(results).toStrictEqual(expectedResults);
                 expect(
-                    Object.keys(
-                        // @ts-expect-error This is a private property
-                        queue.stack,
-                    ),
-                ).toHaveLength(0);
+                    // @ts-expect-error This is a private property
+                    queue.stack.size,
+                ).toBe(0);
                 const took = Date.now() - start;
                 expect(took).toBeGreaterThanOrEqual(takes);
                 // Also should not have wasted time
