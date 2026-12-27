@@ -16,9 +16,7 @@
         }
     },
     "files": [
-        "dist",
-        "src",
-        "!**/*.spec.ts"
+        "dist"
     ],
     "repository": {
         "type": "git",
