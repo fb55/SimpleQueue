@@ -30,10 +30,10 @@ export default class SimpleQueue<T, R = void> {
 
     /**
      * Creates a new FIFO queue.
-     * @param worker Method to call for each child. Args:
-     * @param callback Method to call when an element was processed.
-     * @param done Method to call once the stack is cleared.
-     * @param concurrent Number of elements to process in parallel. Defaults to 20.
+     * @param worker - Method to call for each child. Args:
+     * @param callback - Method to call when an element was processed.
+     * @param done - Method to call once the stack is cleared.
+     * @param concurrent - Number of elements to process in parallel. Defaults to 20.
      */
     constructor(
         worker: (
@@ -72,6 +72,7 @@ export default class SimpleQueue<T, R = void> {
             return;
         }
 
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The queue is not empty, so `shift` returns an element.
         const element = this.queue.shift() as T;
         const index = this.lastStarted++;
 
@@ -93,7 +94,7 @@ export default class SimpleQueue<T, R = void> {
 
     /**
      * Adds an element to the queue.
-     * @param properties Element to enqueue for processing.
+     * @param properties - Element to enqueue for processing.
      */
     push(properties: T): void {
         this.queue.push(properties);

@@ -46,7 +46,9 @@ function run(
                 // @ts-expect-error This is a private property
                 queue.stack.size,
             ).toBe(0);
+
             const took = Date.now() - start;
+
             expect(took).toBeGreaterThanOrEqual(takes);
             // Also should not have wasted time
             expect(took).toBeLessThan(takes + 500);
@@ -88,7 +90,6 @@ describe("simple queue", () => {
         new Promise<void>((resolve) => {
             run(
                 {
-                    // eslint-disable-next-line unicorn/prefer-global-number-constants -- biome's useNumberNamespace requires `Number.POSITIVE_INFINITY`; the two linters conflict, so keep the namespaced form.
                     concurrent: Number.POSITIVE_INFINITY,
                     // Should take the maximum time of all the delays
                     takes: Math.max(...delays),
