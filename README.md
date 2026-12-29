@@ -32,6 +32,8 @@ A simple FIFO queue, delivering items in order.
 
 \+ **new SimpleQueue**(`worker`: (element: T, callback: (error: Error \| null, result: R) => void) => void, `callback`: (error: Error \| null, result: R, element: T) => void, `done?`: undefined \| () => void, `concurrent?`: number): `SimpleQueue`
 
+_Defined in [index.ts:38](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L38)_
+
 Creates a new FIFO queue.
 
 ##### Parameters:
@@ -51,11 +53,15 @@ Creates a new FIFO queue.
 
 • **paused**: boolean = false
 
+_Defined in [index.ts:29](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L29)_
+
 ### Methods
 
 #### abort
 
 ▸ **abort**(): void
+
+_Defined in [index.ts:106](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L106)_
 
 Clears the queue (can't stop running processes).
 
@@ -67,6 +73,8 @@ Clears the queue (can't stop running processes).
 
 ▸ **pause**(): void
 
+_Defined in [index.ts:116](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L116)_
+
 Pause the queue execution.
 Will not stop already in-flight items.
 
@@ -77,6 +85,8 @@ Will not stop already in-flight items.
 #### push
 
 ▸ **push**(`properties`: T): void
+
+_Defined in [index.ts:99](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L99)_
 
 Adds an element to the queue.
 
@@ -93,6 +103,8 @@ Adds an element to the queue.
 #### resume
 
 ▸ **resume**(): void
+
+_Defined in [index.ts:123](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L123)_
 
 Resume the queue execution,
 and catch up with remaining items.
