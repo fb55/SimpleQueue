@@ -2,7 +2,6 @@
 
 [![NPM version](http://img.shields.io/npm/v/SimpleQueue.svg?style=flat)](https://npmjs.org/package/SimpleQueue)
 [![Node.js CI](https://github.com/fb55/SimpleQueue/actions/workflows/nodejs-test.yml/badge.svg)](https://github.com/fb55/SimpleQueue/actions/workflows/nodejs-test.yml)
-[![Coverage](http://img.shields.io/coveralls/fb55/SimpleQueue.svg?style=flat)](https://coveralls.io/r/fb55/SimpleQueue)
 
 A simple FIFO queue
 
@@ -33,7 +32,7 @@ A simple FIFO queue, delivering items in order.
 
 \+ **new SimpleQueue**(`worker`: (element: T, callback: (error: Error \| null, result: R) => void) => void, `callback`: (error: Error \| null, result: R, element: T) => void, `done?`: undefined \| () => void, `concurrent?`: number): `SimpleQueue`
 
-_Defined in [index.ts:16](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L16)_
+_Defined in [index.ts:38](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L38)_
 
 Creates a new FIFO queue.
 
@@ -54,7 +53,7 @@ Creates a new FIFO queue.
 
 • **paused**: boolean = false
 
-_Defined in [index.ts:16](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L16)_
+_Defined in [index.ts:29](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L29)_
 
 ### Methods
 
@@ -62,7 +61,7 @@ _Defined in [index.ts:16](https://github.com/fb55/SimpleQueue/blob/master/src/in
 
 ▸ **abort**(): void
 
-_Defined in [index.ts:48](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L48)_
+_Defined in [index.ts:106](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L106)_
 
 Clears the queue (can't stop running processes).
 
@@ -74,7 +73,7 @@ Clears the queue (can't stop running processes).
 
 ▸ **pause**(): void
 
-_Defined in [index.ts:57](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L57)_
+_Defined in [index.ts:116](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L116)_
 
 Pause the queue execution.
 Will not stop already in-flight items.
@@ -87,7 +86,7 @@ Will not stop already in-flight items.
 
 ▸ **push**(`properties`: T): void
 
-_Defined in [index.ts:41](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L41)_
+_Defined in [index.ts:99](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L99)_
 
 Adds an element to the queue.
 
@@ -105,7 +104,7 @@ Adds an element to the queue.
 
 ▸ **resume**(): void
 
-_Defined in [index.ts:64](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L64)_
+_Defined in [index.ts:123](https://github.com/fb55/SimpleQueue/blob/master/src/index.ts#L123)_
 
 Resume the queue execution,
 and catch up with remaining items.
