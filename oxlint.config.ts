@@ -1,3 +1,4 @@
+// oxlint-disable-next-line import/no-nodejs-modules -- The configuration runs in Node.js.
 import { builtinModules } from "node:module";
 
 import { defineConfig } from "oxlint";
@@ -195,8 +196,6 @@ export default defineConfig({
 
         // Delays, results and concurrency in the tests are literals.
         ...off("no-magic-numbers"),
-        // The public type parameters are `T` and `R`.
-        "id-length": ["error", { exceptions: ["T", "R"] }],
         ...off(
             // The callbacks get `null` for no error, as Node.js-style callbacks do.
             "unicorn/no-null",
@@ -205,8 +204,6 @@ export default defineConfig({
         ),
         // Contradicts unicorn/prefer-ternary.
         ...off("no-ternary"),
-        // The constructor's four parameters are the public API.
-        "max-params": ["error", 4],
         "max-lines": [
             "error",
             { max: 500, skipBlankLines: true, skipComments: true },
@@ -220,9 +217,7 @@ export default defineConfig({
             "error",
             { onlyFunctionsWithAsyncKeyword: true },
         ],
-        // On for published files below. Tests and configuration run in Node.
-        ...off("import/no-nodejs-modules"),
-        // Use the type-aware rule so returning an existing promise also counts.
+        // The type-aware rule below also accepts functions that return a promise.
         "require-await": "off",
         "typescript/require-await": "error",
         ...off(
@@ -248,7 +243,6 @@ export default defineConfig({
             files: ["src/**/*.ts"],
             excludeFiles: ["**/*.spec.ts"],
             rules: {
-                "import/no-nodejs-modules": "error",
                 "no-restricted-imports": [
                     "error",
                     {
@@ -265,13 +259,8 @@ export default defineConfig({
         },
         {
             files: ["**/*.spec.ts"],
-            rules: off(
-                // The tests wait for the queue's callbacks.
-                "promise/avoid-new",
-                // Statement counts and lengths of test suites say little.
-                "max-statements",
-                "max-lines-per-function",
-            ),
+            // The tests wait for the queue's callbacks.
+            rules: off("promise/avoid-new"),
         },
         {
             files: ["*.config.ts"],
