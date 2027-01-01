@@ -5,6 +5,7 @@
  * `T`: Type that is pushed onto the stack.
  * `R`: Type that the passed `callback` maps to.
  */
+// oxlint-disable-next-line id-length -- The names of the public type parameters.
 export default class SimpleQueue<T, R = void> {
     private readonly queue: T[] = [];
     /** Stores elements that are finished, by the index they were started at. */
@@ -35,6 +36,7 @@ export default class SimpleQueue<T, R = void> {
      * @param done - Method to call once the stack is cleared.
      * @param concurrent - Number of elements to process in parallel. Defaults to 20.
      */
+    // oxlint-disable-next-line max-params -- The four parameters are the public API.
     constructor(
         worker: (
             element: T,
